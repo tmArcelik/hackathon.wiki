@@ -11,7 +11,7 @@ Printer service can be used via [Binder](../../sw/binder) IPC. To achive this, t
 
 Printer service shuold be up and running in the native layer in order to use any functionality described in this document. If the service is automatically started on boot in your system, you can skip this section. Otherwise, you should copy printer service files to device, and should execute the service manually each time device reboots. Here is the recommended method of doing this:
 
-**1. Obtain files. **  
+**1. Obtain files**  
 Files you need to copy is in [PrinterService project on gitlab](https://35.205.196.69/Project400TR/PrinterService) under [dist folder](https://35.205.196.69/Project400TR/PrinterService/tree/master/dist/).
 
 Dist folder has a bash script, setUpService.sh, that applies all the following steps. Below steps are added in case something goes wrong with the script and manual setup is needed. Note that all the commands in the script are adb commands and it should work on a batch script on windows as well.
@@ -95,8 +95,8 @@ COULD_NOT_GET_STATUS (-102);
 ### int cursorPosition();  
 Returns the position of the cursor .
 
-<br/>
 <a id="setCursorPosition"></a> <!-- a tag is placed to enable linking -->
+<br/>
 ### void setCursorPosition(int pos);  
 Sets the position of the cursor.
 
@@ -111,7 +111,7 @@ Sets the position of the cursor.
 
 <a id="setFontFace"></a> <!-- a tag is placed to enable linking -->
 <br/>
-##void setFontFace(int font);  
+### void setFontFace(int font);  
 Sets fonts face given the enumeration of it.
 
 > Example
@@ -196,7 +196,7 @@ Sets line spacing.
 
 <br/>
 ## Miscellaneous 
----
+
 ### Subscribing To 'Printer State Changed' Broadcast
 
 In order to check printer status in a event listener style method, an application can subscribe to 'Printer State Changed' broadcast. This can be achieved by following steps:
