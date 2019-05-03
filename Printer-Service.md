@@ -6,6 +6,7 @@ Printer service is a service which provides a simplified api for printer related
 
 Here is a diagram of general structure of the printer service:
 
+![](https://raw.githubusercontent.com/tmArcelik/hackathon/master/doc/printer/printerService.png)
  
  **Status Broadcasting Thread**: This thread is defined and run in PrinterService.cpp. It creates a [Android Broadcast](https://developer.android.com/guide/components/broadcasts) which notifies subscribers when printer status changes. See example usage in [example Java project](https://35.205.196.69/Project400TR/PrinterServiceTest).
   
