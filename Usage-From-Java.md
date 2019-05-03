@@ -1,5 +1,5 @@
 ## Prerequisites
-----
+
 ### Java files
 
 Printer service can be used via [Binder](../../sw/binder) IPC. To achive this, the following files should be added to the java project. Copies of those files can be obtained form the [example project](https://35.205.196.69/Project400TR/PrinterServiceTest).
@@ -41,7 +41,7 @@ adb push ./printerService /data/local/tmp/
 
 <br/>
 ## Definitions  
----
+
 
 **Line Width:** Thermal printer has a fixed line width in pixels. It's 48x8, that is 384 pixels. It should be taken into consideration when using functions like drawLine, setCursorPosition, addTextToLine.
 
@@ -52,7 +52,7 @@ adb push ./printerService /data/local/tmp/
 ![](https://raw.githubusercontent.com/tmArcelik/hackathon/master/doc/printer/Text.png)
 
 ##  Functions
----
+
 ### Function List  
 1. [int printerStatus();](#printerStatus)
 2. [int cursorPosition();](#cursorPosition)
@@ -233,11 +233,11 @@ This can be achieved by calling the following function in you mainActivity class
 
 <br/>
 ## Example Project
----
+
 Files for example java project is available on [this gitlab page.](https://35.205.196.69/Project400TR/PrinterServiceTest)
 
 <br/>
 ## Known Issues
----
+
 * Printer service is a single threaded program for now. It will be problemmatic if multiple programs try to use it simultaneously.
 * μF character will be added
