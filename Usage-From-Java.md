@@ -1,13 +1,13 @@
-#### Prerequisites
+# Prerequisites
 ----
-#####Java files
+##Java files
 
 Printer service can be used via [Binder](../../sw/binder) IPC. To achive this, the following files should be added to the java project. Copies of those files can be obtained form the [example project](https://35.205.196.69/Project400TR/PrinterServiceTest).
 
 **Aidl file:** consists definitions of functions that are available in the service.  
 **PrinterDefinitions Class file:** consist a class that includes utilities and definitions for the service usage.
 
-#####Running the Native service
+##Running the Native service
 
 Printer service shuold be up and running in the native layer in order to use any functionality described in this document. If the service is automatically started on boot in your system, you can skip this section. Otherwise, you should copy printer service files to device, and should execute the service manually each time device reboots. Here is the recommended method of doing this:
 
@@ -40,7 +40,7 @@ adb push ./printerService /data/local/tmp/
 `adb shell 'cd /data/local/tmp/printerService/ && ./printerService`
 
 <br/>
-#### Definitions  
+# Definitions  
 ---
 
 **Line Width:** Thermal printer has a fixed line width in pixels. It's 48x8, that is 384 pixels. It should be taken into consideration when using functions like drawLine, setCursorPosition, addTextToLine.
@@ -51,9 +51,9 @@ adb push ./printerService /data/local/tmp/
 
 ![](https://raw.githubusercontent.com/tmArcelik/hackathon/master/doc/printer/Text.png)
 
-####  Functions
+#  Functions
 ---
-#####Function List  
+##Function List  
 1. [int printerStatus();](#printerStatus)
 2. [int cursorPosition();](#cursorPosition)
 3. [void setCursorPosition(int pos);](#setCursorPosition)
@@ -70,7 +70,7 @@ adb push ./printerService /data/local/tmp/
 
 <a id="printerStatus"></a> <!-- a tag is placed to enable linking -->
 <br/>
-##### int printerStatus();
+## int printerStatus();
 Returns error code or 0 if no error.  
 Possible errorcodes (as listed in PrinterErrorCode enumeration):  
 ```java
@@ -92,12 +92,12 @@ COULD_NOT_GET_STATUS (-102);
 
 <a id="cursorPosition"></a> <!-- a tag is placed to enable linking -->
 <br/>
-#####int cursorPosition();  
+##int cursorPosition();  
 Returns the position of the cursor .
 
 <br/>
 <a id="setCursorPosition"></a> <!-- a tag is placed to enable linking -->
-#####void setCursorPosition(int pos);  
+##void setCursorPosition(int pos);  
 Sets the position of the cursor.
 
 
@@ -111,7 +111,7 @@ Sets the position of the cursor.
 
 <a id="setFontFace"></a> <!-- a tag is placed to enable linking -->
 <br/>
-#####void setFontFace(int font);  
+##void setFontFace(int font);  
 Sets fonts face given the enumeration of it.
 
 > Example
@@ -121,13 +121,13 @@ printerService.setFontFace( PrinterDefinitions.Font_E.SourceSansPro.ordinal() );
 
 <a id="setFontSize"></a> <!-- a tag is placed to enable linking -->
 <br/>
-#####void setFontSize(int fontSize);  
+##void setFontSize(int fontSize);  
 Sets fontSize to given value.
 Note that this function is not effective when a fixed size fonts is selected ( Bitmap array size fonts like "Basic Font 8x8").
 
 <a id="addTextToLine"></a> <!-- a tag is placed to enable linking -->
 <br/>
-#####void addTextToLine(String text, Alignment alignment);  
+##void addTextToLine(String text, Alignment alignment);  
 Draws given string into line buffer, does not print bitmap automatically. Useful for creating lines that has different fonts and sizes within.  
 Alignment enumertaion has following values
 ```java
@@ -138,12 +138,12 @@ Alignment enumertaion has following values
 
 <a id="printLine"></a> <!-- a tag is placed to enable linking -->
 <br/>
-#####void printLine();  
+##void printLine();  
 Prints buffer for current line.
     
 <a id="drawLine"></a> <!-- a tag is placed to enable linking -->
 <br/>
-##### void drawLine(int thickness, int verticalMargin, int horizontalMargin);  
+## void drawLine(int thickness, int verticalMargin, int horizontalMargin);  
 Draws and prints a horizontal line with given thickness and margins
 
 **thickness:** Vertical thickness of the line in pixels  
@@ -154,7 +154,7 @@ Draws and prints a horizontal line with given thickness and margins
 
 <a id="printText"></a> <!-- a tag is placed to enable linking -->
 <br/>
-##### void printText(String text);  
+## void printText(String text);  
 Prints given text, it can be multiline and can contain tabs. Print is excuted immediately, does not require another command to start.
 
 Text can also include styling commands like setFontFace, setFontSize. This enables user to send multiline and multi style text with a single transaction.
@@ -163,7 +163,7 @@ Styled text should start with tag `"<s>"`.  You can put styling codes into text 
 
 <a id="printBitmap"></a> <!-- a tag is placed to enable linking -->
 <br/>
-#####void printBitmap(String name, int verticalMargin);  
+##void printBitmap(String name, int verticalMargin);  
 Prints a preloaded monochrome bitmap file
 
 **name:** name of the preloaded monochrome bitmap file without .bmp extension  
@@ -176,28 +176,28 @@ Prints a preloaded monochrome bitmap file
 
 <a id="addSpace"></a> <!-- a tag is placed to enable linking -->
 <br/>
-##### void addSpace(int pixelHeight);  
+## void addSpace(int pixelHeight);  
 Leaves a blank space of given height in pixels. Takes effect immediately, not a buffered command.
 
 <a id="addEmptyLines"></a> <!-- a tag is placed to enable linking -->
 <br/>
-##### void addEmptyLines(float lines);  
+## void addEmptyLines(float lines);  
 Leaves a blank space of given height in lineHeights (1.5 lines, for example).  Takes effect immediately, not a buffered command.
 
 <a id="lineSpacing"></a> <!-- a tag is placed to enable linking -->
 <br/>
-##### float lineSpacing();
+## float lineSpacing();
 Gets line spacing. Not implemented yet.
 
 <a id="setLineSpacing"></a> <!-- a tag is placed to enable linking -->
 <br/>
-##### void setLineSpacing(float f);  
+## void setLineSpacing(float f);  
 Sets line spacing.
 
 <br/>
-#### Miscellaneous 
+# Miscellaneous 
 ---
-##### Subscribing To 'Printer State Changed' Broadcast
+## Subscribing To 'Printer State Changed' Broadcast
 
 In order to check printer status in a event listener style method, an application can subscribe to 'Printer State Changed' broadcast. This can be achieved by following steps:
 
@@ -232,12 +232,12 @@ This can be achieved by calling the following function in you mainActivity class
 ```
 
 <br/>
-#### Example Project
+# Example Project
 ---
 Files for example java project is available on [this gitlab page.](https://35.205.196.69/Project400TR/PrinterServiceTest)
 
 <br/>
-#### Known Issues
+# Known Issues
 ---
 * Printer service is a single threaded program for now. It will be problemmatic if multiple programs try to use it simultaneously.
 * μF character will be added
