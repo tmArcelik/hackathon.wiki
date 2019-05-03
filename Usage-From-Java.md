@@ -40,8 +40,8 @@ adb push ./printerService /data/local/tmp/
 `adb shell 'cd /data/local/tmp/printerService/ && ./printerService`
 
 <br/>
-## Definitions  
 
+## Definitions  
 
 **Line Width:** Thermal printer has a fixed line width in pixels. It's 48x8, that is 384 pixels. It should be taken into consideration when using functions like drawLine, setCursorPosition, addTextToLine.
 
